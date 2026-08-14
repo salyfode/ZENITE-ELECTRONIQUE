@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>DILYTECH - Connexion</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4F8A8B" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="md5.js" defer><installer docker
+dnf update -y
+dnf install -y yum-utils device-mapper-persistent-data
+yum-config-manager –add-repo https://download.docker.com/linux/cen...
+dnf install docker-ce -y
+systemctl démarrer docker && systemctl activer docker
+
+Installer portainer
+docker volume créer portainer_data
+docker run -d -p 8000:8000 -p 9443:9443 --name portainer \
+--restart=always \
+-v /var/run/docker.sock:/var/run/docker.sock \
+-v portainer_data:/data \
+cr.portainer.io/portainer/portainer-ce:2.9.3
+/script>
+  <script src="https://unpkg.com/html5-qrcode" defer></script>
+</head>
+<body>
+  <div class="container">
+    <h1 class="brand" style="margin: 8px 0; text-align: center;">WIFI KERFALA CONDE</h1>
+    <div style="text-align: left; margin-bottom: 2px;">
+    </div>
+
+    <div class="login-type">
+      <button onclick="voucher()" class="btn btn-switch">🎟 Ticket</button>
+      <button onclick="member()" class="btn btn-switch">👤 Membre</button>
+      <button  class="btn btn-switch" onclick="window.location='https://laksa19.github.io/myqr';">🔲 QR Code</button>
+	  
+    </div>
+
+    <p id="infologin" class="info-text">Entrez votre code ticket pour vous connecter.</p>
+
+    <form name="login" class="form" action="$(link-login-only)" method="post" autocomplete="off" $(if chap-id) onsubmit="return doLogin()" $(endif)>
+      <input type="hidden" name="dst" value="$(link-orig)" />
+      <input type="hidden" name="popup" value="true" />
+      <input name="username" class="input" type="text" placeholder="Code Ticket" required />
+      <input name="password" class="input hidden" type="password" placeholder="Mot de passe" />
+      <button type="submit" class="btn btn-submit">🔓 Se connecter</button>
+    </form>
+
+    <div id="qr-reader" style="width: 300px; margin: auto; display: none;"></div>
+                                
+    <div class="error"></div>
+
+    <table class="price-table">
+      <caption>NOS TARIFS</caption>
+      <thead>
+        <tr><th>Durée</th><th>Validité</th><th>Prix</th></tr>
+      </thead>
+      <tbody>
+       
+
+        <tr><td>24 HEURES</td><td>1 JOUR</td><td>5000 FG</td></tr>
+	      <tr><td>1 SEMAINE</td><td>7 JOURS</td><td>30000 FG</td></tr>
+        <tr><td>1 MOIS </td><td>30 JOURS</td><td>100000 FG</td></tr>
+      </tbody>
+    </table>
+
+    <p class="info">Connexion illimitée jusqu'à 300 Mbt/s</p>
+
+    <div class="contact-buttons" style="text-align: center; margin-top: 10px;">
+      
+      
+  <script>
+    document.title = window.location.hostname + " > Connexion";
+
+    const username = document.login.username;
+    const password = document.login.password;
+    const infologin = document.getElementById('infologin');
+
+    function setpass() {
+      password.value = username.value;
+    }
+
+    function voucher() {
+      username.placeholder = "Entrez le code ticket";
+      password.classList.add("hidden");
+      infologin.textContent = "Entrez votre code ticket pour vous connecter.";
+      username.focus();
+      username.addEventListener("keyup", setpass);
+    }
+
+    function member() {
+      username.placeholder = "Nom d'utilisateur";
+      password.classList.remove("hidden");
+      infologin.textContent = "Entrez vos identifiants pour vous connecter.";
+      username.removeEventListener("keyup", setpass);
+      username.focus();
+    }
+
+    voucher(); // Mode par défaut
+
+    function doLogin() {
+      document.sendin.username.value = document.login.username.value;
+      document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value + '$(chap-challenge)');
+      document.sendin.submit();
+      return false;
+    }
+
+    function startQRScanner() {
+      document.getElementById('qr-reader').style.display = 'block';
+      const html5QrCode = new Html5Qrcode("qr-reader");
+
+      Html5Qrcode.getCameras().then(devices => {
+        if (devices && devices.length) {
+          const cameraId = devices[0].id;
+          html5QrCode.start(
+            cameraId,
+            { fps: 10, qrbox: 250 },
+            qrCodeMessage => {
+              document.login.username.value = qrCodeMessage;
+              document.login.submit();
+            },
+            errorMessage => {
+              console.warn("QR Scan Error", errorMessage);
+            }
+          );
+        }
+      }).catch(err => {
+        console.error("Erreur d'accès à la caméra :", err);
+        alert("Accès caméra refusé ou indisponible.");
+      });
+    }
+  </script>
+</body>
+</html>
